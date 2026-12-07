@@ -53,7 +53,12 @@ public class UserServiceImpl implements UserService{
 
         if(id != null){
             users = new ArrayList<>();
-            users.add(userDao.findById(id));
+            User userSearchId = userDao.findById(id);
+
+            if(userSearchId != null) {
+                users.add(userDao.findById(id));
+            }
+
         } else {
             users = userDao.findAll();
         }
