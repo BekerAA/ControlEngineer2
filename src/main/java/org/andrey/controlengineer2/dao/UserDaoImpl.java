@@ -3,6 +3,7 @@ package org.andrey.controlengineer2.dao;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import org.andrey.controlengineer2.entity.Role;
 import org.andrey.controlengineer2.entity.User;
 import org.springframework.stereotype.Repository;
 
@@ -26,7 +27,7 @@ public class UserDaoImpl implements UserDao{
             user.setName(newUser.getName());
             user.setLastName(newUser.getLastName());
             user.setEmail(newUser.getEmail());
-            user.setRole(newUser.getRole());
+            user.setRoles(newUser.getRoles());
         }
     }
 
@@ -50,4 +51,10 @@ public class UserDaoImpl implements UserDao{
     public List<User> findAll() {
         return entityManager.createQuery("from User", User.class).getResultList();
     }
+
+    @Override
+    public User findByEmail(String email) {
+        return entityManager.createQuery("from User where email = :email", User.class).setParameter("email", email).getSingleResult();
+    }
+
 }

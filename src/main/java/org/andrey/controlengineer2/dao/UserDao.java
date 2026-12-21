@@ -17,4 +17,6 @@ public interface UserDao {
 
     List<User> findAll();
 
+    User findByEmail(String email);
+
 }
