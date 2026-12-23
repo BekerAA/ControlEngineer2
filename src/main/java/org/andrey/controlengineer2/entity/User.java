@@ -32,7 +32,6 @@ public class User {
     @Column(nullable = false)
     private String password;
 
-    @ManyToMany
     @JoinTable(
             name = "user_role",
             joinColumns = @JoinColumn(name = "user_id"),

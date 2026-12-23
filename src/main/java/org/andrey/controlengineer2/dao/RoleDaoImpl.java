@@ -1,6 +1,7 @@
 package org.andrey.controlengineer2.dao;
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import org.andrey.controlengineer2.entity.Role;
 import org.springframework.stereotype.Repository;
@@ -33,7 +34,11 @@ public class RoleDaoImpl implements RoleDao{
 
     @Override
     public Role findByName(String name) {
-        return entityManager.createQuery("from Role where name = :name", Role.class).setParameter("name", name).getSingleResult();
+        try {
+            return entityManager.createQuery("from Role where name = :name", Role.class).setParameter("name", name).getSingleResult();
+        } catch (NoResultException e){
+            return null;
+        }
     }
 
     @Override

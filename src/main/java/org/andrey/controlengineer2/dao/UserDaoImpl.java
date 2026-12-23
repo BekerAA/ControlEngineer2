@@ -2,6 +2,7 @@ package org.andrey.controlengineer2.dao;
 
 
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import org.andrey.controlengineer2.entity.Role;
 import org.andrey.controlengineer2.entity.User;
@@ -54,7 +55,11 @@ public class UserDaoImpl implements UserDao{
 
     @Override
     public User findByEmail(String email) {
-        return entityManager.createQuery("from User where email = :email", User.class).setParameter("email", email).getSingleResult();
+        try {
+            return entityManager.createQuery("from User where email = :email", User.class).setParameter("email", email).getSingleResult();
+        } catch (NoResultException e){
+            return null;
+        }
     }
 
 }
