@@ -36,8 +36,8 @@ public class UserServiceImpl implements UserService{
 
     @Override
     @Transactional(readOnly = true)
-    public User findById(Long id) {
-        return userDao.findById(id);
+    public User findByEmail(String email) {
+        return userDao.findByEmail(email);
     }
 
     @Override
@@ -47,22 +47,20 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public List<User> fidByIdOrAll(Long id) {
+    public List<User> fidByEmailOrAll(String email) {
+
         List<User> users;
 
-        if(id != null){
+        if(email != null){
             users = new ArrayList<>();
-            User userSearchId = userDao.findById(id);
+            User userSearchEmail = userDao.findByEmail(email);
 
-            if(userSearchId != null) {
-                users.add(userDao.findById(id));
+            if(userSearchEmail != null) {
+                users.add(userSearchEmail);
             }
-
         } else {
             users = userDao.findAll();
         }
-
         return users;
     }
 }

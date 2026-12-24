@@ -12,9 +12,9 @@ public interface UserService {
 
     void delete(Long id);
 
-    User findById(Long id);
+    User findByEmail(String email);
 
     List<User> findAll();
 
-    List<User> fidByIdOrAll(Long id);
+    List<User> fidByEmailOrAll(String email);
 }
