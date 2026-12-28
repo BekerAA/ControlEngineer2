@@ -1,7 +1,9 @@
 package org.andrey.controlengineer2.service;
 
 
+import org.andrey.controlengineer2.dao.RoleDao;
 import org.andrey.controlengineer2.dao.UserDao;
+import org.andrey.controlengineer2.entity.Role;
 import org.andrey.controlengineer2.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -10,15 +12,16 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 @Service
 public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Autowired
     private UserDao userDao;
+
+    @Autowired
+    private RoleDao roleDao;
 
     @Override
     @Transactional
@@ -55,7 +58,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
         List<User> users;
 
-        if(email != null){
+        if(email != null && email != ""){
             users = new ArrayList<>();
             User userSearchEmail = userDao.findByEmail(email);
 
@@ -66,6 +69,16 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             users = userDao.findAll();
         }
         return users;
+    }
+
+    @Override
+    public Set<Role> assigningRole(String role) {
+        Set<Role> roles = new HashSet<>();
+        roles.add(roleDao.findByName("USER"));
+        if ("ADMIN".equals(role)){
+            roles.add(roleDao.findByName("ADMIN"));
+        }
+        return roles;
     }
 
     @Override

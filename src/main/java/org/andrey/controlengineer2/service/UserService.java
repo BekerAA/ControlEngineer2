@@ -1,9 +1,11 @@
 package org.andrey.controlengineer2.service;
 
 
+import org.andrey.controlengineer2.entity.Role;
 import org.andrey.controlengineer2.entity.User;
 
 import java.util.List;
+import java.util.Set;
 
 public interface UserService {
     void save(User user);
@@ -17,4 +19,6 @@ public interface UserService {
     List<User> findAll();
 
     List<User> fidByEmailOrAll(String email);
+
+    Set<Role> assigningRole(String role);
 }
