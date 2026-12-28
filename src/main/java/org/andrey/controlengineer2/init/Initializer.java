@@ -46,6 +46,18 @@ public class Initializer implements CommandLineRunner {
             admin.getRoles().add(roleDao.findByName("USER"));
             userDao.save(admin);
         }
+        if(userDao.findByEmail("user@gmail.com") == null){
+            User admin = User.builder()
+                    .name("user")
+                    .lastName("user")
+                    .email("user@gmail.com")
+                    .password(encoder.encode("user"))
+                    .roles(new HashSet<>())
+                    .build();
+            admin.getRoles().add(roleDao.findByName("USER"));
+            userDao.save(admin);
+        }
+
 
     }
 }

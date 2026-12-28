@@ -1,29 +1,66 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Личный кабинет — User</title>
-<!--  <link rel="stylesheet" href="../static/css/user.css">-->
+  <title>Личный кабинет</title>
   <link rel="stylesheet" th:href="@{/css/user.css}">
 </head>
 <body>
-  <div class="container dashboard">
-    <div class="card">
-      <div class="header">
-        <h1>Личный кабинет</h1>
-        <span class="badge">User</span>
-      </div>
 
-      <div class="content">
-        <p>Добро пожаловать! Это заглушка страницы пользователя.</p>
-        <p>Здесь позже можно будет многое</p>
-      </div>
+<div class="container dashboard">
+  <div class="card">
 
-      <div class="actions">
-        <a href="login.html" class="btn btn-secondary">Выйти</a>
+    <div class="header">
+      <h1>Личный кабинет</h1>
+
+      <span class="badge"
+            th:classappend="${user.getRole() == 'ADMIN'} ? ' admin' : ''"
+            th:text="${user.getRole()}">
+      </span>
+
+    </div>
+
+    <div class="content">
+      <p>Информация о пользователе</p>
+
+      <div class="user-info">
+
+        <div class="info-item">
+          <span class="info-label">Имя</span>
+          <span class="info-value" th:text="${user.getName()}"></span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Фамилия</span>
+          <span class="info-value" th:text="${user.lastName}"></span>
+        </div>
+
+        <div class="info-item">
+          <span class="info-label">Email</span>
+          <span class="info-value" th:text="${user.getEmail()}"></span>
+        </div>
+
       </div>
     </div>
+
+    <div class="actions">
+
+    <a th:if="${user.getRole() == 'ADMIN'}"
+       href="/admin"
+       class="btn btn-admin">
+      Панель администратора
+    </a>
+
+    <a href="/login" class="btn btn-secondary">
+      Выйти
+    </a>
+
   </div>
+
+  </div>
+</div>
+
 </body>
 </html>

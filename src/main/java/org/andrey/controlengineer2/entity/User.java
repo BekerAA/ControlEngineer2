@@ -8,7 +8,6 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Set;
 
 
@@ -55,6 +54,12 @@ public class User implements UserDetails {
     @Override
     public String getUsername() {
         return email;
+    }
+
+    public String getRole(){
+        return this.getAuthorities()
+                .stream()
+                .anyMatch(user -> user.getAuthority().equals("ADMIN")) ? "ADMIN" : "USER";
     }
 
     @Override
