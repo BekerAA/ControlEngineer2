@@ -123,3 +123,25 @@ window.addEventListener("keydown", function (event) {
     }
 
 });
+
+// ==============================
+// Всплывающие уведомления
+// ==============================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const notification = document.getElementById("notification");
+
+    if (notification) {
+
+        setTimeout(function () {
+
+            notification.classList.add("hide");
+
+            setTimeout(function () {
+                notification.remove();
+            }, 400);
+
+        }, 3000);
+    }
+});

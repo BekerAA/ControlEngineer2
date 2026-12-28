@@ -25,14 +25,27 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Override
     @Transactional
-    public void save(User user) {
-        userDao.save(user);
+    public boolean save(User user) {
+        String email = user.getEmail();
+        if (!userDao.findByEmail(email).getEmail().equals(email)){
+            userDao.save(user);
+            return  true;
+        } else {
+           return false;
+        }
+
     }
 
     @Override
     @Transactional
-    public void update(Long id, User newUser) {
-        userDao.update(id, newUser);
+    public boolean update(Long id, User newUser) {
+        String email = newUser.getEmail();
+        if (!userDao.findByEmail(email).getEmail().equals(email)){
+            userDao.update(id, newUser);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     @Override

@@ -8,9 +8,9 @@ import java.util.List;
 import java.util.Set;
 
 public interface UserService {
-    void save(User user);
+    boolean save(User user);
 
-    void update(Long id ,User newUser);
+    boolean update(Long id ,User newUser);
 
     void delete(Long id);
 

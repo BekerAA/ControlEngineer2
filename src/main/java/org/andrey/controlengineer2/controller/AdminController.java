@@ -10,6 +10,7 @@ import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.List;
 
@@ -49,7 +50,8 @@ public class AdminController {
                              @RequestParam String lastname,
                              @RequestParam String email,
                              @RequestParam String password,
-                             @RequestParam String role) {
+                             @RequestParam String role,
+                             RedirectAttributes redirectAttributes) {
         User userCreate = User.builder()
                 .name(name)
                 .lastName(lastname)
@@ -57,7 +59,14 @@ public class AdminController {
                 .roles(userService.assigningRole(role))
                 .password(encoder.encode(password))
                 .build();
-        userService.save(userCreate);
+        boolean statusSave = userService.save(userCreate);
+        if (!statusSave){
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "Пользователь с таким Email уже существует!"
+            );
+            return "redirect:/admin";
+        }
         return "redirect:/admin";
     }
 
@@ -66,9 +75,21 @@ public class AdminController {
                              @RequestParam String name,
                              @RequestParam String lastname,
                              @RequestParam String email,
-                             @RequestParam String role) {
+                             @RequestParam String role,
+                             RedirectAttributes redirectAttributes) {
         User userUpdate = User.builder().name(name).lastName(lastname).email(email).roles(userService.assigningRole(role)).build();
-        userService.update(id, userUpdate);
+        boolean statusUpdate = userService.update(id, userUpdate);
+        if (!statusUpdate) {
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "Пользователь с таким Email уже существует!"
+            );
+        } else {
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    "Данные пользователя успешно обновлены!"
+            );
+        }
         return "redirect:/admin";
     }
 

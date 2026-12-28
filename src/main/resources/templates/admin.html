@@ -8,6 +8,14 @@
 </head>
 <body>
 
+<div id="notification"
+     class="notification"
+     th:if="${errorMessage != null or successMessage != null}"
+     th:classappend="${errorMessage != null} ? ' error' : ' success'"
+     th:text="${errorMessage != null ? errorMessage : successMessage}"
+     role="alert">
+</div>
+
 <div class="container">
   <header class="header">
     <div class="title-group">
