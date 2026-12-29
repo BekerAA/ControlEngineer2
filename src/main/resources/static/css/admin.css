@@ -457,3 +457,24 @@ button:focus-visible, a:focus-visible {
         max-width: none;
     }
 }
+
+.user-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all .2s ease;
+}
+
+.user-page-btn:hover {
+    background: #f5f5f5;
+    border-color: #d5d5d8;
+}

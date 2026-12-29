@@ -33,6 +33,14 @@ public class UserDaoImpl implements UserDao{
     }
 
     @Override
+    public void updatePassword(Long id, String password) {
+        User user = findById(id);
+        if (user != null){
+            user.setPassword(password);
+        }
+    }
+
+    @Override
     public void delete(Long id) {
         User user = entityManager.find(User.class, id);
         if (user != null){

@@ -27,9 +27,15 @@
       <p>Панель управления аккаунтами</p>
     </div>
 
-    <button type="button" class="add-btn" onclick="openCreateModal()">
-      + Добавить пользователя
-    </button>
+    <div class="header-actions">
+      <button type="button" class="add-btn" onclick="openCreateModal()">
+        + Добавить пользователя
+      </button>
+
+      <a th:href="@{/user}" class="user-page-btn">
+        Личный кабинет
+      </a>
+    </div>
   </header>
 
   <section class="panel">
@@ -318,50 +324,6 @@
 
 <script th:src="@{/js/admin.js}"></script>
 
-<script>
-
-  // Открытие окна сброса пароля
-  function openPasswordModal(button) {
-
-    const userId = button.getAttribute('data-id');
-    const userEmail = button.getAttribute('data-email');
-
-    document.getElementById('passwordUserId').value = userId;
-
-    document.getElementById('passwordUserEmail').textContent = userEmail;
-
-    document.getElementById('newPassword').value = '';
-    document.getElementById('confirmPassword').value = '';
-
-    document.getElementById('passwordModal').style.display = 'flex';
-  }
-
-
-  // Закрытие окна сброса пароля
-  function closePasswordModal() {
-
-    document.getElementById('passwordModal').style.display = 'none';
-
-    document.getElementById('newPassword').value = '';
-    document.getElementById('confirmPassword').value = '';
-  }
-
-
-  // Проверка совпадения паролей
-  function validatePasswords() {
-
-    const password = document.getElementById('newPassword').value;
-    const confirmPassword = document.getElementById('confirmPassword').value;
-
-    if (password !== confirmPassword) {
-      alert('Пароли не совпадают!');
-      return false;
-    }
-
-    return true;
-  }
-
-</script>
 
 </body>
 </html>

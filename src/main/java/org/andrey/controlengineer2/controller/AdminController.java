@@ -77,7 +77,12 @@ public class AdminController {
                              @RequestParam String email,
                              @RequestParam String role,
                              RedirectAttributes redirectAttributes) {
-        User userUpdate = User.builder().name(name).lastName(lastname).email(email).roles(userService.assigningRole(role)).build();
+        User userUpdate = User.builder()
+                .name(name)
+                .lastName(lastname)
+                .email(email)
+                .roles(userService.assigningRole(role))
+                .build();
         boolean statusUpdate = userService.update(id, userUpdate);
         if (!statusUpdate) {
             redirectAttributes.addFlashAttribute(
@@ -93,4 +98,28 @@ public class AdminController {
         return "redirect:/admin";
     }
 
+    @PostMapping("/admin/reset-password")
+    public String updatePassword(@RequestParam Long id,
+                                 @RequestParam String password,
+                                 RedirectAttributes redirectAttributes) {
+
+        boolean statusUpdatePassword = userService.updatePassword(
+                id,
+                encoder.encode(password)
+        );
+
+        if (!statusUpdatePassword) {
+            redirectAttributes.addFlashAttribute(
+                    "errorMessage",
+                    "Пользователь не существует!"
+            );
+        } else {
+            redirectAttributes.addFlashAttribute(
+                    "successMessage",
+                    "Пароль успешно обновлён!"
+            );
+        }
+
+        return "redirect:/admin";
+    }
 }

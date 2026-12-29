@@ -11,6 +11,8 @@ public interface UserDao {
 
     void update(Long id ,User newUser);
 
+    void updatePassword(Long id , String password);
+
     void delete(Long id);
 
     User findById(Long id);

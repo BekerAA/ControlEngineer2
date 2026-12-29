@@ -27,9 +27,9 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     @Transactional
     public boolean save(User user) {
         String email = user.getEmail();
-        if (!userDao.findByEmail(email).getEmail().equals(email)){
+        if (userDao.findByEmail(email) == null){
             userDao.save(user);
-            return  true;
+            return true;
         } else {
            return false;
         }
@@ -40,12 +40,28 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     @Transactional
     public boolean update(Long id, User newUser) {
         String email = newUser.getEmail();
-        if (!userDao.findByEmail(email).getEmail().equals(email)){
+        User user = userDao.findByEmail(email);
+        if (user == null ) {
             userDao.update(id, newUser);
             return true;
         } else {
+            if (user.getId().equals(id)){
+                userDao.update(id, newUser);
+                return true;
+            }
             return false;
         }
+    }
+
+    @Override
+    @Transactional
+    public boolean updatePassword(Long id, String password) {
+        User user = userDao.findById(id);
+        if (user != null){
+            userDao.updatePassword(id, password);
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -67,6 +83,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<User> fidByEmailOrAll(String email) {
 
         List<User> users;
@@ -85,6 +102,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Set<Role> assigningRole(String role) {
         Set<Role> roles = new HashSet<>();
         roles.add(roleDao.findByName("USER"));

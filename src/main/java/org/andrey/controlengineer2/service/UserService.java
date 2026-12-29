@@ -12,6 +12,8 @@ public interface UserService {
 
     boolean update(Long id ,User newUser);
 
+    boolean updatePassword(Long id, String password);
+
     void delete(Long id);
 
     User findByEmail(String email);
