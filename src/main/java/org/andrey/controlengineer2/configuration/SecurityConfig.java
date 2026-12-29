@@ -23,7 +23,11 @@ public class SecurityConfig {
                         .loginPage("/login")
                         .defaultSuccessUrl("/user")
                         .usernameParameter("email")
-                        .permitAll());
+                        .permitAll())
+                .logout(logout -> logout
+                        .logoutUrl("/logout")
+                        .logoutSuccessUrl("/login")
+                        .deleteCookies("JSESSIONID"));
         return http.build();
     }
 
