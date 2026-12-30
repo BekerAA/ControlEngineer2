@@ -53,11 +53,14 @@
       Панель администратора
     </a>
 
-    <a href="/logout" class="btn btn-secondary">
-      Выйти
-    </a>
+      <form th:action="@{/logout}" method="post">
+        <button type="submit" class="btn btn-secondary">
+          Выйти
+        </button>
+      </form>
 
-  </div>
+
+    </div>
 
   </div>
 </div>

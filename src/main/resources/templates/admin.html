@@ -28,13 +28,21 @@
     </div>
 
     <div class="header-actions">
-      <button type="button" class="add-btn" onclick="openCreateModal()">
+      <button type="button"
+              class="add-btn"
+              onclick="openCreateModal()">
         + Добавить пользователя
       </button>
 
       <a th:href="@{/user}" class="user-page-btn">
         Личный кабинет
       </a>
+
+      <form th:action="@{/logout}" method="post" class="logout-form">
+        <button type="submit" class="logout-btn">
+          Выйти
+        </button>
+      </form>
     </div>
   </header>
 
