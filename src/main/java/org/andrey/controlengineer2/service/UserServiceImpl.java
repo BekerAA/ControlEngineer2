@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.*;
 
 @Service
-public class UserServiceImpl implements UserService, UserDetailsService {
+public class UserServiceImpl implements UserService {
 
     private UserDao userDao;
 
@@ -135,10 +135,4 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         return roles;
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return Optional.ofNullable(userDao.findByEmail(username))
-                .orElseThrow(() -> new UsernameNotFoundException("Failed to retrieve user: " + username));
-    }
 }
