@@ -19,11 +19,8 @@ public class AdminController {
 
     private UserService userService;
 
-    private BCryptPasswordEncoder encoder;
-
-    public AdminController(UserService userService, BCryptPasswordEncoder encoder) {
+    public AdminController(UserService userService) {
         this.userService = userService;
-        this.encoder = encoder;
     }
 
     @GetMapping(value = "/admin")
@@ -32,7 +29,7 @@ public class AdminController {
         List<User> users = userService.fidByEmailOrAll(email);
 
         model.addAttribute("users", users);
-        model.addAttribute("userCountAll", userService.findAll().size());
+        model.addAttribute("userCountAll", userService.userCount());
         model.addAttribute("userCount", users.size());
         model.addAttribute("searchEmail", email);
 
@@ -52,14 +49,8 @@ public class AdminController {
                              @RequestParam String password,
                              @RequestParam String role,
                              RedirectAttributes redirectAttributes) {
-        User userCreate = User.builder()
-                .name(name)
-                .lastName(lastname)
-                .email(email)
-                .roles(userService.assigningRole(role))
-                .password(encoder.encode(password))
-                .build();
-        boolean statusSave = userService.save(userCreate);
+
+        boolean statusSave = userService.save(userService.createUser(name, lastname, email, password, role));
         if (!statusSave){
             redirectAttributes.addFlashAttribute(
                     "errorMessage",
@@ -77,13 +68,9 @@ public class AdminController {
                              @RequestParam String email,
                              @RequestParam String role,
                              RedirectAttributes redirectAttributes) {
-        User userUpdate = User.builder()
-                .name(name)
-                .lastName(lastname)
-                .email(email)
-                .roles(userService.assigningRole(role))
-                .build();
-        boolean statusUpdate = userService.update(id, userUpdate);
+
+        boolean statusUpdate = userService.update(id, userService.createUser(name, lastname, email, null, role));
+
         if (!statusUpdate) {
             redirectAttributes.addFlashAttribute(
                     "errorMessage",
@@ -103,10 +90,7 @@ public class AdminController {
                                  @RequestParam String password,
                                  RedirectAttributes redirectAttributes) {
 
-        boolean statusUpdatePassword = userService.updatePassword(
-                id,
-                encoder.encode(password)
-        );
+        boolean statusUpdatePassword = userService.updatePassword(id, password);
 
         if (!statusUpdatePassword) {
             redirectAttributes.addFlashAttribute(

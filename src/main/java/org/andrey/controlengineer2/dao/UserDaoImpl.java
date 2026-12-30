@@ -62,6 +62,13 @@ public class UserDaoImpl implements UserDao{
     }
 
     @Override
+    public Long userCount() {
+        return entityManager.createQuery(
+                "SELECT COUNT(u) FROM User u", Long.class
+        ).getSingleResult();
+    }
+
+    @Override
     public User findByEmail(String email) {
         try {
             return entityManager.createQuery("from User where email = :email", User.class).setParameter("email", email).getSingleResult();

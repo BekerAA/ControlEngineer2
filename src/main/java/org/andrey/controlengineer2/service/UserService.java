@@ -8,6 +8,9 @@ import java.util.List;
 import java.util.Set;
 
 public interface UserService {
+
+    User createUser(String name, String lastname, String email, String password, String role);
+
     boolean save(User user);
 
     boolean update(Long id ,User newUser);
@@ -20,7 +23,11 @@ public interface UserService {
 
     List<User> findAll();
 
+    Long userCount();
+
     List<User> fidByEmailOrAll(String email);
 
     Set<Role> assigningRole(String role);
+
+
 }
