@@ -17,7 +17,6 @@ import java.util.Set;
 @Setter
 @Builder
 @ToString
-@EqualsAndHashCode
 @Entity
 @Table(name = "users")
 public class User implements UserDetails {
